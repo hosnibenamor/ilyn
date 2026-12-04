@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Series } from "@/lib/catalog";
 import Art from "./Art";
+import { Play } from "./icons";
 
 export default function Poster({ s, progress, sub, href }: { s: Series; progress?: number; sub?: string; href?: string }) {
   return (
@@ -9,6 +10,7 @@ export default function Poster({ s, progress, sub, href }: { s: Series; progress
         <Art s={s} kind="poster" w={200} h={300} uid={s.id.slice(0, 8)} />
         {s.is_new && <i>جديد</i>}
         <b>{s.title}</b>
+        <span className="pp"><Play /></span>
       </div>
       {progress !== undefined && <div className="bar"><span style={{ width: `${Math.min(100, progress * 100)}%` }} /></div>}
       <small>{sub ?? `${s.country} · ${s.genre}`}</small>
@@ -16,7 +18,7 @@ export default function Poster({ s, progress, sub, href }: { s: Series; progress
   );
 }
 
-export function Row({ title, items, top, more }: { title: string; items: React.ReactNode[]; top?: boolean; more?: string }) {
+export function Row({ title, items, top, more }: { title: React.ReactNode; items: React.ReactNode[]; top?: boolean; more?: string }) {
   if (!items.length) return null;
   return (
     <section className="row">

@@ -26,7 +26,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     <>
       <div className="vh"><h1>أهلاً {u.name}</h1><p dir="ltr" style={{ textAlign: "right" }}>{u.email}</p></div>
       <div className="band" style={{ paddingTop: 0 }}><div className="stack2">
-        {justPaid && <div className="panel ok" role="status">تم الدفع وتفعيل اشتراكك. مشاهدة ممتعة!</div>}
+        {justPaid && <div className="panel ok okmark" role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M14 25l7 7 13-14" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></svg>تم الدفع وتفعيل اشتراكك. مشاهدة ممتعة!</div>}
         <div className="panel">
           <h2 style={{ fontSize: 30, marginBottom: 12 }}>الاشتراك{" "}
             <span className={`st ${sub?.active ? (daysLeft <= 5 ? "warn" : "on") : "off"}`}>{sub?.active ? (daysLeft <= 5 ? `ينتهي خلال ${daysLeft} أيام` : "فعّال") : sub ? "منتهٍ" : "غير مشترك"}</span></h2>

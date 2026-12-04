@@ -10,7 +10,7 @@ export default function Plans() {
         <div className="ph"><h1 style={{ fontSize: "clamp(36px,5vw,56px)" }}>اختر باقتك</h1>
           <p>المحتوى نفسه في الباقتين. السنوي يُدفع مرة واحدة ويوفّر عليك شهرين. الدفع من رصيد ليبيانا أو المدار أو بالبطاقة المصرفية.</p></div>
         <PlansGrid />
-        <p className="mute small" style={{ marginTop: 16 }}>الأسعار بالدينار الليبي. يمكنك إلغاء التجديد في أي وقت من صفحة حسابي.</p>
+        <p className="mute small" style={{ marginTop: 16 }}>الأسعار بالدينار الليبي. لا يوجد تجديد تلقائي: تدفع لكل مدة على حدة.</p>
       </div>
     </section>
   );

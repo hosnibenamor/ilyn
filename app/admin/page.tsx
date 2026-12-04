@@ -1,5 +1,6 @@
 import { one, q } from "@/lib/db";
 import { lyd } from "@/lib/plans";
+import { Eq } from "@/components/icons";
 
 export default async function AdminHome() {
   const s = (await one<{ users: number; active: number; monthly: number; yearly: number; rev30: number; series: number; episodes: number; watching: number }>(`
@@ -20,7 +21,7 @@ export default async function AdminHome() {
       <div className="stats">
         <div className="stat"><span className="mute">مشتركون فعّالون</span><b>{s.active}</b><span className="small mute">{s.monthly} شهري · {s.yearly} سنوي</span></div>
         <div className="stat"><span className="mute">إيراد آخر 30 يوماً</span><b>{lyd(s.rev30)}</b></div>
-        <div className="stat"><span className="mute">يشاهدون الآن</span><b>{s.watching}</b></div>
+        <div className="stat"><span className="mute">يشاهدون الآن{s.watching > 0 && <Eq />}</span><b>{s.watching}</b></div>
         <div className="stat"><span className="mute">ينتهي اشتراكهم خلال 7 أيام</span><b>{expiring?.n ?? 0}</b></div>
         <div className="stat"><span className="mute">الحسابات المسجلة</span><b>{s.users}</b></div>
         <div className="stat"><span className="mute">المكتبة</span><b>{s.series}</b><span className="small mute">مسلسل · {s.episodes} حلقة</span></div>

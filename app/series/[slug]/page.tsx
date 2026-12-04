@@ -34,12 +34,12 @@ export default async function SeriesPage({ params }: { params: Promise<{ slug: s
   return (
     <>
       <section className="dhero">
-        <div className="art"><Art s={s} kind="backdrop" w={1400} h={600} uid="d" /></div>
+        <div className="art live"><Art s={s} kind="backdrop" w={1400} h={600} uid="d" /></div>
         <div className="cap">
           <h1>{s.title}</h1>
           <div className="meta" style={{ marginBottom: 16 }}>{s.year && <span>{s.year}</span>}<span>{s.genre}</span><span>{s.country}</span><span>{eps.length} حلقة</span></div>
           <div className="acts" id="play">
-            {playId && <Link className="btn pri" href={`/watch/${playId}`}><Play />{last ? `أكمل الحلقة ${last.number}` : "شاهد الحلقة 1"}</Link>}
+            {playId && <Link className="btn pri pulse" href={`/watch/${playId}`}><Play />{last ? `أكمل الحلقة ${last.number}` : "شاهد الحلقة 1"}</Link>}
             {u ? (
               <form action={toggleList}>
                 <input type="hidden" name="series" value={s.id} /><input type="hidden" name="slug" value={s.slug} />

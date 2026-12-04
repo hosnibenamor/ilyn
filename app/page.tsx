@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Art from "@/components/Art";
 import Poster, { Row } from "@/components/Poster";
-import { Info, Play } from "@/components/icons";
+import { Eq, Info, Play } from "@/components/icons";
+import Motes from "@/components/Motes";
 import PlansGrid from "@/components/PlansGrid";
 import { getUser } from "@/lib/auth";
 import { continueWatching, getFeatured, listSeries } from "@/lib/catalog";
@@ -23,14 +24,15 @@ export default async function Home() {
     <>
       {f ? (
         <section className="hero">
-          <div className="art"><Art s={f} kind="backdrop" w={1400} h={620} uid="hero" /></div>
+          <div className="art live"><Art s={f} kind="backdrop" w={1400} h={620} uid="hero" /></div>
+          <Motes />
           <div className="hcap">
             <span className="tag">{f.origin === "ly" ? "حصرياً على إيلين" : "الآن على إيلين"}</span>
             <h1>{f.title}</h1>
             <div className="meta">{f.year && <span>{f.year}</span>}<span>{f.genre}</span><span>{f.episode_count} حلقة</span><span>{f.country}</span></div>
             <p>{f.description}</p>
             <div className="acts">
-              <Link className="btn pri" href={`/series/${f.slug}#play`}><Play />شاهد الآن</Link>
+              <Link className="btn pri pulse" href={`/series/${f.slug}#play`}><Play />شاهد الآن</Link>
               <Link className="btn sec" href={`/series/${f.slug}`}><Info />التفاصيل</Link>
             </div>
           </div>
@@ -38,7 +40,7 @@ export default async function Home() {
       ) : (
         <div className="vh"><h1>أهلاً بك في إيلين</h1><p>لم تُنشر مسلسلات بعد. أضفها من لوحة الإدارة.</p></div>
       )}
-      <Row title="أكمل المشاهدة" items={cont.map((c) => (
+      <Row title={<>أكمل المشاهدة<Eq /></>} items={cont.map((c) => (
         <Poster key={c.id} s={c} href={`/watch/${c.episode_id}`} progress={c.duration_sec ? c.position_sec / c.duration_sec : 0}
           sub={`الموسم ${c.season_number} · الحلقة ${c.ep_number}`} />
       ))} />

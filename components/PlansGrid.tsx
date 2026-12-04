@@ -18,7 +18,7 @@ export default async function PlansGrid() {
             {saving > 0 && <span className="save">وفّر {lyd(saving)}</span>}
             <h3>{p.name}</h3>
             <div className="price">{p.price_dirham / 1000} <small>د.ل / {yearly ? "سنوياً" : "شهرياً"}</small></div>
-            <div className="mute">{yearly ? `يعادل ${lyd(Math.round(p.price_dirham / 12))} شهرياً` : "ادفع شهراً بشهر وألغِ متى شئت"}</div>
+            <div className="mute">{yearly ? `حوالي ${(p.price_dirham / 12000).toFixed(1)} د.ل شهرياً` : "ادفع شهراً بشهر، بلا التزام"}</div>
             <ul>
               <li>كل المسلسلات الليبية والعربية</li>
               <li>بلا إعلانات</li>

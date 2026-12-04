@@ -43,7 +43,7 @@ button{cursor:pointer}
 .hero>.art{position:absolute;inset:0;z-index:-1}
 .art svg,.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 4%,rgba(23,10,14,.55) 40%,transparent 70%),linear-gradient(to left,rgba(23,10,14,.85),transparent 60%)}
-.hcap{max-width:580px;padding:0 max(4vw,16px) clamp(28px,5vw,64px)}
+.hcap{position:relative;z-index:1;max-width:580px;padding:0 max(4vw,16px) clamp(28px,5vw,64px)}
 .tag{display:inline-block;background:var(--acc);color:#fff;font-size:14px;font-weight:600;padding:3px 10px;border-radius:6px}
 .hero h1{font-size:clamp(52px,8vw,96px);margin:12px 0 8px}
 .meta{color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -74,7 +74,7 @@ button{cursor:pointer}
 .vh p{color:var(--mute);margin:8px 0 0}
 .empty{padding:10px max(4vw,16px) 40px;color:var(--mute)}
 /* series page */
-.dhero{position:relative;min-height:min(60svh,520px);display:grid;align-items:end;isolation:isolate}
+.dhero{position:relative;min-height:min(60svh,520px);display:grid;align-items:end;isolation:isolate;overflow:hidden}
 .dhero>.art{position:absolute;inset:0;z-index:-1}
 .dhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 6%,transparent 70%)}
 .dhero .cap{padding:0 max(4vw,16px) 24px;max-width:760px}
@@ -174,3 +174,97 @@ footer.site a:hover{color:var(--ink)}
 @media(max-width:860px){.links{display:none}.admin{grid-template-columns:1fr}.admin nav{flex-direction:row;flex-wrap:wrap;border-inline-end:0;border-bottom:1px solid var(--line)}}
 @media(max-width:600px){.dbody{grid-template-columns:1fr}.hero{min-height:520px}.nav{gap:10px}.logo{font-size:26px}.navend{flex:1}.navend form{flex:1}.search{width:100%}.tbl{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.po,.ptop,.pbot{transition:none}}
+
+/* ---------- motion ----------
+   Scenes move only where they are big (.live) or when a poster is hovered.
+   Only transform and opacity are animated, so phones stay smooth. */
+.live .sun,.pc:hover .sun{animation:sun 6s ease-in-out infinite}
+.live .halo,.pc:hover .halo{animation:halo 6s ease-in-out infinite}
+.live .cloud{animation:cloud 90s linear infinite}
+.live .sway,.pc:hover .sway{animation:sway 5s ease-in-out infinite alternate}
+.live .dust{animation:dust 12s linear infinite}
+.live .wv,.pc:hover .wv{animation:wv 4s ease-in-out infinite alternate}
+.live .bob,.pc:hover .bob{animation:bob 4s ease-in-out infinite}
+.live .bird{animation:cloud 40s linear infinite}
+.live .tw,.pc:hover .tw{animation:tw 3s ease-in-out infinite}
+.live .shoot{animation:shoot 9s ease-in infinite;opacity:0}
+.shoot{opacity:0}
+.live .fl,.pc:hover .fl{animation:fl 7s steps(1) infinite}
+.live svg{animation:drift 30s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sun{50%{transform:scale(1.05)}}
+@keyframes halo{50%{transform:scale(1.25);opacity:.18}}
+@keyframes cloud{to{transform:translateX(var(--d))}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}85%{opacity:.6}100%{transform:translate(calc(var(--d) * -1),-20px);opacity:0}}
+@keyframes wv{to{transform:translateX(var(--d))}}
+@keyframes bob{50%{transform:translateY(3%) rotate(1.5deg)}}
+@keyframes tw{50%{opacity:.15}}
+@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}100%{opacity:0;transform:translate(-14%,9%)}}
+@keyframes fl{0%,100%{opacity:.9}37%{opacity:.35}41%{opacity:.9}73%{opacity:.5}}
+@keyframes drift{to{transform:scale(1.06)}}
+
+/* floating motes over the hero */
+.motes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffd9a0;opacity:0;animation:mote linear infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}90%{opacity:.4}100%{transform:translate(-40px,-70vh);opacity:0}}
+
+/* hero entrance */
+.hcap>*,.dhero .cap>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hcap>:nth-child(2),.dhero .cap>:nth-child(2){animation-delay:.08s}
+.hcap>:nth-child(3),.dhero .cap>:nth-child(3){animation-delay:.16s}
+.hcap>:nth-child(4){animation-delay:.24s}
+.hcap>:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* animated icons */
+.logo .bulb{animation:bulb 2.4s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:.25}30%{opacity:1}}
+.logo .tri{transform-origin:17px 16px;transition:transform .3s}
+.logo:hover .tri{transform:scale(1.2)}
+.btn .ic{transition:transform .25s}
+.btn:hover .play-ic{transform:translateX(3px) scale(1.12)}
+.btn:hover .info-ic{transform:rotate(-15deg) scale(1.1)}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(255,91,58,.6);animation:ring 2.2s ease-out infinite}
+@keyframes ring{70%,100%{box-shadow:0 0 0 14px rgba(255,91,58,0)}}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-90deg)}}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px;margin-inline-start:10px;vertical-align:middle}
+.eq span{width:4px;height:100%;background:var(--acc);border-radius:2px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:-.4s;background:var(--acc2)}
+.eq span:nth-child(3){animation-delay:-.7s}
+.eq span:nth-child(4){animation-delay:-.2s;background:var(--sea)}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* posters */
+.po::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,215,.28) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.pc:hover .po::after{transition:transform .9s;transform:translateX(120%)}
+.po .pp{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,91,58,.92);display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.5);transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pc:hover .pp,.pc:focus-visible .pp{opacity:1;transform:scale(1)}
+.pc:hover .po{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.po i{background:linear-gradient(100deg,var(--sea) 40%,#8ff0e4 50%,var(--sea) 60%) 0/250% 100%;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.top em{transition:-webkit-text-stroke-color .3s,transform .3s}
+.top:hover em{-webkit-text-stroke-color:var(--acc);transform:translateY(-4px)}
+
+/* yearly plan: travelling light around the border */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.plan.best{border:2px solid transparent;background:linear-gradient(160deg,#3a1520,var(--card) 60%) padding-box,conic-gradient(from var(--ang),var(--acc),var(--acc2),var(--line) 40%,var(--line) 60%,var(--acc)) border-box;animation:spin 5s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.plansband{position:relative;overflow:hidden;isolation:isolate}
+.plansband::before,.plansband::after{content:"";position:absolute;z-index:-1;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,rgba(255,91,58,.16),transparent 65%);top:-10vw;right:-10vw;animation:float 18s ease-in-out infinite alternate}
+.plansband::after{background:radial-gradient(circle,rgba(43,179,163,.12),transparent 65%);top:auto;right:auto;bottom:-15vw;left:-10vw;animation-duration:24s}
+@keyframes float{to{transform:translate(-8vw,6vw) scale(1.15)}}
+
+/* success check */
+.okmark{display:flex;align-items:center;gap:14px}
+.okmark svg{width:44px;height:44px;flex:none}
+.okmark circle{stroke-dasharray:132;stroke-dashoffset:132;animation:draw .6s ease-out forwards}
+.okmark path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* page loading */
+.loading{min-height:60vh;display:grid;place-items:center}
+.loading svg{width:84px;height:84px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.shoot{display:none}}
