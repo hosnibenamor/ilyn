@@ -6,7 +6,7 @@ export const pool =
   g.__ilynPool ??
   new Pool({
     connectionString: process.env.DATABASE_URL,
-    max: Number(process.env.DB_POOL_MAX ?? 10),
+    max: Number(process.env.DB_POOL_MAX ?? 5),
   });
 if (process.env.NODE_ENV !== "production") g.__ilynPool = pool;
 

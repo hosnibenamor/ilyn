@@ -22,6 +22,10 @@ const S: [string, string, "ly" | "ar", string, string, number, number, string, s
 ];
 
 async function main() {
+  if (process.argv.includes("--if-empty")) {
+    const n = (await pool.query("SELECT count(*)::int AS n FROM series")).rows[0].n;
+    if (n > 0) { console.log("library not empty: skipping sample data"); await pool.end(); return; }
+  }
   const c = await pool.connect();
   try {
     await c.query("BEGIN");

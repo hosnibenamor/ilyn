@@ -17,6 +17,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" className={`${display.variable} ${body.variable}`}>
       <body>
+        {(process.env.PAYMENTS_MODE ?? "mock") === "mock" && (
+          <div className="trial" role="note">نسخة تجريبية: لا يتم أي دفع حقيقي، والمسلسلات المعروضة أمثلة.</div>
+        )}
         <Nav />
         <main>{children}</main>
         <Footer />

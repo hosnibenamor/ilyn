@@ -26,6 +26,7 @@ button{cursor:pointer}
 .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .mute{color:var(--mute)}
 .small{font-size:14px}
+.trial{background:var(--acc2);color:#2a1208;text-align:center;font-size:14px;font-weight:500;padding:6px 16px}
 /* nav */
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px max(4vw,16px);background:rgba(23,10,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .logo{font-size:32px;color:var(--acc);text-decoration:none;display:flex;align-items:center;gap:8px}

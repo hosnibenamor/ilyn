@@ -58,4 +58,4 @@ npm run lint    # فحص الأنواع
 
 ## قبل الإطلاق
 
-راجع [docs/launch.md](docs/launch.md).
+راجع [docs/launch.md](docs/launch.md). للنشر التجريبي المجاني: [docs/deploy.md](docs/deploy.md).

@@ -22,9 +22,10 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
   if (!r.success) return { error: r.error.issues[0].message };
   const exists = await one("SELECT 1 FROM users WHERE lower(email)=$1", [r.data.email]);
   if (exists) return { error: "هذا البريد مسجّل. سجّل الدخول بدلاً من ذلك." };
+  const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(",").map((e) => e.trim()).filter(Boolean);
   const u = await one<{ id: string }>(
-    "INSERT INTO users (name, email, password_hash) VALUES ($1,$2,$3) RETURNING id",
-    [r.data.name, r.data.email, await hashPassword(r.data.password)],
+    "INSERT INTO users (name, email, password_hash, role) VALUES ($1,$2,$3,$4) RETURNING id",
+    [r.data.name, r.data.email, await hashPassword(r.data.password), admins.includes(r.data.email) ? "admin" : "viewer"],
   );
   await createSession(u!.id);
   const next = safeNext(fd.get("next"));
