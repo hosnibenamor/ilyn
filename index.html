@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إيلين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a night out at the cinema, warm and confident
+   IDEA a Tripoli old-city cinema at dusk: marquee lights, whitewashed domes, poster walls
+   PICTURE a layered illustrated dusk scene behind the featured series; every series gets its own drawn poster
+   COLOUR deep date-wine ground, sand text, one hot terracotta accent, Mediterranean teal for "free/new"
+   TYPE Lalezar (poster lettering) for titles, Readex Pro for text
+   LAYOUT nav, full-bleed hero scene with title in its quiet corner, poster rows, plans band, FAQ, footer; phone stacks */
+:root{color-scheme:dark;--bg:#170a0e;--bg2:#22111a;--card:#2c1621;--ink:#f6e9d7;--mute:#c9b29c;--acc:#ff5b3a;--acc2:#ffb35c;--sea:#2bb3a3;--line:#4a2a36}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Lalezar","Readex Pro",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:0;font-weight:700;text-decoration:none;white-space:nowrap}
+.pri{background:var(--acc);color:#fff}
+.pri:hover{background:#ff7556}
+.sec{background:rgba(246,233,215,.14);color:var(--ink);border:1px solid rgba(246,233,215,.25)}
+.sec:hover{background:rgba(246,233,215,.24)}
+.ic{width:20px;height:20px;fill:currentColor;flex:none}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px);background:rgba(23,10,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-size:30px;color:var(--acc);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mute);font-weight:500}
+.links a.on,.links a:hover{color:var(--ink);background:var(--card)}
+.navend{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+#q{height:44px;width:min(240px,40vw);border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font:16px "Readex Pro",sans-serif}
+.av{width:44px;height:44px;border-radius:50%;background:var(--acc2);color:#2a1208;font-weight:700;border:0;font-size:18px}
+/* hero */
+.hero{position:relative;min-height:min(78svh,640px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.art{position:absolute;inset:0;z-index:-1;overflow:hidden}.art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 4%,rgba(23,10,14,.55) 40%,transparent 70%),linear-gradient(to left,rgba(23,10,14,.85),transparent 60%)}
+.hcap{position:relative;z-index:1;max-width:560px;padding:0 max(4vw,16px) clamp(28px,5vw,64px)}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:14px;font-weight:700;padding:3px 10px;border-radius:6px}
+.hero h1{font-size:clamp(44px,7vw,84px);margin:12px 0 10px}
+.meta{color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.hero p{font-size:17px;margin:12px 0 20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* rows */
+.row{padding:20px 0 8px}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:max(4vw,16px);margin-bottom:10px}
+.rh h2{font-size:24px}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.arrows button:hover{background:var(--card)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(4vw,16px) 14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.strip>*{scroll-snap-align:start;flex:none}
+.pc{width:clamp(140px,16vw,190px);background:none;border:0;padding:0;color:inherit;text-align:start;position:relative}
+.pc .po{aspect-ratio:2/3;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s}
+.pc:hover .po{transform:translateY(-4px)}
+.po>svg{position:absolute;inset:0;width:100%;height:100%}
+.po b{position:absolute;inset-inline:10px;bottom:10px;font:400 22px/1.15 "Lalezar",sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.po i{position:absolute;top:8px;inset-inline-start:8px;font-style:normal;font-size:13px;font-weight:700;background:var(--sea);color:#04201d;border-radius:5px;padding:1px 7px}
+.pc small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.pc .bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.pc .bar span{display:block;height:100%;background:var(--acc)}
+.top{display:flex;align-items:flex-end;width:auto}
+.top em{font:400 clamp(90px,11vw,140px)/.8 "Lalezar",sans-serif;color:transparent;-webkit-text-stroke:2px var(--acc2);font-style:normal;margin-inline-end:-14px;z-index:0}
+.top .pc{z-index:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding:0 max(4vw,16px) 30px}
+.grid .pc{width:auto}
+.empty{padding:30px max(4vw,16px);color:var(--mute)}
+.vh{padding:28px max(4vw,16px) 16px}
+.vh h1{font-size:clamp(32px,5vw,48px)}
+.vh p{color:var(--mute);margin:8px 0 0}
+/* plans */
+#plans{background:linear-gradient(180deg,var(--bg),#2a0f18);border-top:1px solid var(--line)}
+.ph{max-width:1240px;margin:0 auto 24px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+.ph h2{font-size:clamp(32px,4.5vw,48px)}
+.ph p{color:var(--mute);margin:8px 0 0;max-width:560px}
+.plans{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.best{border:2px solid var(--acc);background:linear-gradient(160deg,#3a1520,var(--card) 60%)}
+.plan h3{font-size:26px}
+.price{font:400 clamp(40px,5vw,56px)/1 "Lalezar",sans-serif;white-space:nowrap}
+.price small{font:500 17px "Readex Pro",sans-serif;color:var(--mute)}
+.save{position:absolute;top:-14px;inset-inline-start:22px;background:var(--sea);color:#04201d;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan li{display:flex;gap:8px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--sea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' stroke='%2304201d' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
+.plan .btn{margin-top:auto}
+.note{color:var(--mute);font-size:14px;max-width:1240px;margin:16px auto 0}
+/* faq + footer */
+.faq{max-width:900px;margin:0 auto}
+.faq h2{font-size:32px;margin-bottom:16px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;min-height:44px}
+details p{color:var(--mute);margin:0 0 12px}
+footer{background:#0f0609;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;color:var(--mute);font-size:15px}
+footer h4{color:var(--ink);margin:0 0 8px;font-size:16px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:var(--ink)}
+/* modals */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,3,5,.78);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 12px}
+.ov.open{display:flex}
+.md{background:var(--bg2);border:1px solid var(--line);border-radius:18px;width:min(860px,100%);overflow:hidden;position:relative}
+.md.sm{width:min(460px,100%);padding:26px}
+.x{position:absolute;top:12px;inset-inline-end:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px}
+.dhero{position:relative;aspect-ratio:16/7;min-height:220px;isolation:isolate;overflow:hidden}
+.dhero>svg{position:absolute;inset:0;width:100%;height:100%}
+.dhero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg2),transparent 65%)}
+.dcap{position:absolute;bottom:16px;inset-inline:24px;z-index:1}
+.dcap h2{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.dbody{padding:4px 24px 24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.dbody aside{color:var(--mute);font-size:15px}
+.dbody aside b{color:var(--ink);font-weight:500}
+.eps{grid-column:1/-1}
+.eps h3{font-size:22px;margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.eps select{height:44px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:16px "Readex Pro",sans-serif;padding:0 10px}
+.ep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:12px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:start;border-radius:8px}
+.ep:hover{background:var(--card)}
+.ep .n{font:400 24px "Lalezar",sans-serif;color:var(--acc2);width:32px;text-align:center}
+.ep small{display:block;color:var(--mute);font-size:14px}
+.ep .d{color:var(--mute);font-size:14px;white-space:nowrap}
+.lock{color:var(--acc2);font-size:14px}
+form label{display:block;font-weight:500;margin:12px 0 6px}
+form input[type=text],form input[type=email],form input[type=password]{width:100%;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:16px "Readex Pro",sans-serif}
+.md.sm h2{font-size:30px;margin-bottom:6px}
+.md.sm p{color:var(--mute);margin:0 0 6px}
+.err{color:#ff8f7a;font-size:14px;min-height:20px;margin-top:6px}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pay label{margin:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.pay input{accent-color:var(--acc);width:18px;height:18px}
+.pay label:has(input:checked){border-color:var(--acc);background:#3a1520}
+.sum{background:var(--card);border-radius:12px;padding:14px;display:grid;gap:6px;margin:12px 0}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum b{white-space:nowrap}
+.linkb{background:none;border:0;color:var(--acc2);text-decoration:underline;padding:8px 0;min-height:44px}
+/* account */
+.acc{max-width:900px;display:grid;gap:16px;padding:0 max(4vw,16px) 40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{font-size:22px;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin-bottom:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:500}
+.st{display:inline-block;padding:2px 10px;border-radius:20px;font-size:14px;font-weight:700}
+.st.on{background:var(--sea);color:#04201d}
+.st.off{background:var(--line);color:var(--ink)}
+/* player */
+#player{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column}
+#player.open{display:flex}
+#pscene{position:absolute;inset:0;overflow:hidden}
+#pscene svg{position:absolute;inset:-4%;width:108%;height:108%;animation:kb 40s ease-in-out infinite alternate}
+#player.paused #pscene svg{animation-play-state:paused;filter:brightness(.6)}
+@keyframes kb{to{transform:scale(1.08) translate(-2%,1%)}}
+.ptop,.pbot{position:relative;z-index:1;padding:16px max(4vw,16px);background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ptop h2{font-size:22px}
+.ptop small{color:#ddd}
+.pbot{margin-top:auto;background:linear-gradient(to top,rgba(0,0,0,.85),transparent)}
+.sub{text-align:center;font-size:clamp(17px,2.4vw,24px);margin-bottom:18px;text-shadow:0 2px 6px #000;min-height:1.6em}
+#seek{width:100%;accent-color:var(--acc);height:24px}
+.pc2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pc2 .t{font-variant-numeric:tabular-nums;color:#ddd;white-space:nowrap}
+.rb{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff}
+.rb:hover{background:rgba(255,255,255,.28)}
+.demo{position:relative;z-index:1;align-self:center;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:20px;font-size:13px;color:#ddd}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+@media(max-width:820px){.links{display:none}#q{width:130px}}
+@media(max-width:600px){.dbody{grid-template-columns:1fr}.hcap{padding-bottom:24px}.hero{min-height:520px}.pay{grid-template-columns:1fr}nav{gap:10px}.navend{flex:1}#q{flex:1;width:0}.logo{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pscene svg{animation:none}.pc .po{transition:none}}
+/* ---------- motion ----------
+   Scenes move only where they are big (.live) or when a poster is hovered.
+   Only transform and opacity are animated, so phones stay smooth. */
+.live .sun,.pc:hover .sun{animation:sun 6s ease-in-out infinite}
+.live .halo,.pc:hover .halo{animation:halo 6s ease-in-out infinite}
+.live .cloud{animation:cloud 90s linear infinite}
+.live .sway,.pc:hover .sway{animation:sway 5s ease-in-out infinite alternate}
+.live .dust{animation:dust 12s linear infinite}
+.live .wv,.pc:hover .wv{animation:wv 4s ease-in-out infinite alternate}
+.live .bob,.pc:hover .bob{animation:bob 4s ease-in-out infinite}
+.live .bird{animation:cloud 40s linear infinite}
+.live .tw,.pc:hover .tw{animation:tw 3s ease-in-out infinite}
+.live .shoot{animation:shoot 9s ease-in infinite;opacity:0}
+.shoot{opacity:0}
+.live .fl,.pc:hover .fl{animation:fl 7s steps(1) infinite}
+.live svg{animation:drift 30s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sun{50%{transform:scale(1.05)}}
+@keyframes halo{50%{transform:scale(1.25);opacity:.18}}
+@keyframes cloud{to{transform:translateX(var(--d))}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}85%{opacity:.6}100%{transform:translate(calc(var(--d) * -1),-20px);opacity:0}}
+@keyframes wv{to{transform:translateX(var(--d))}}
+@keyframes bob{50%{transform:translateY(3%) rotate(1.5deg)}}
+@keyframes tw{50%{opacity:.15}}
+@keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}100%{opacity:0;transform:translate(-14%,9%)}}
+@keyframes fl{0%,100%{opacity:.9}37%{opacity:.35}41%{opacity:.9}73%{opacity:.5}}
+@keyframes drift{to{transform:scale(1.06)}}
+
+/* floating motes over the hero */
+.motes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffd9a0;opacity:0;animation:mote linear infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}90%{opacity:.4}100%{transform:translate(-40px,-70vh);opacity:0}}
+
+/* hero entrance */
+.hcap>*,.dhero .cap>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hcap>:nth-child(2),.dhero .cap>:nth-child(2){animation-delay:.08s}
+.hcap>:nth-child(3),.dhero .cap>:nth-child(3){animation-delay:.16s}
+.hcap>:nth-child(4){animation-delay:.24s}
+.hcap>:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+/* animated icons */
+.logo .bulb{animation:bulb 2.4s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:.25}30%{opacity:1}}
+.logo .tri{transform-origin:17px 16px;transition:transform .3s}
+.logo:hover .tri{transform:scale(1.2)}
+.btn .ic{transition:transform .25s}
+.btn:hover .play-ic{transform:translateX(3px) scale(1.12)}
+.btn:hover .info-ic{transform:rotate(-15deg) scale(1.1)}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(255,91,58,.6);animation:ring 2.2s ease-out infinite}
+@keyframes ring{70%,100%{box-shadow:0 0 0 14px rgba(255,91,58,0)}}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-90deg)}}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px;margin-inline-start:10px;vertical-align:middle}
+.eq span{width:4px;height:100%;background:var(--acc);border-radius:2px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:-.4s;background:var(--acc2)}
+.eq span:nth-child(3){animation-delay:-.7s}
+.eq span:nth-child(4){animation-delay:-.2s;background:var(--sea)}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* posters */
+.po::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,215,.28) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.pc:hover .po::after{transition:transform .9s;transform:translateX(120%)}
+.po .pp{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,91,58,.92);display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.5);transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pc:hover .pp,.pc:focus-visible .pp{opacity:1;transform:scale(1)}
+.pc:hover .po{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.po i{background:linear-gradient(100deg,var(--sea) 40%,#8ff0e4 50%,var(--sea) 60%) 0/250% 100%;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.top em{transition:-webkit-text-stroke-color .3s,transform .3s}
+.top:hover em{-webkit-text-stroke-color:var(--acc);transform:translateY(-4px)}
+
+/* yearly plan: travelling light around the border */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.plan.best{border:2px solid transparent;background:linear-gradient(160deg,#3a1520,var(--card) 60%) padding-box,conic-gradient(from var(--ang),var(--acc),var(--acc2),var(--line) 40%,var(--line) 60%,var(--acc)) border-box;animation:spin 5s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.plansband{position:relative;overflow:hidden;isolation:isolate}
+.plansband::before,.plansband::after{content:"";position:absolute;z-index:-1;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,rgba(255,91,58,.16),transparent 65%);top:-10vw;right:-10vw;animation:float 18s ease-in-out infinite alternate}
+.plansband::after{background:radial-gradient(circle,rgba(43,179,163,.12),transparent 65%);top:auto;right:auto;bottom:-15vw;left:-10vw;animation-duration:24s}
+@keyframes float{to{transform:translate(-8vw,6vw) scale(1.15)}}
+
+/* success check */
+.okmark{display:flex;align-items:center;gap:14px}
+.okmark svg{width:44px;height:44px;flex:none}
+.okmark circle{stroke-dasharray:132;stroke-dashoffset:132;animation:draw .6s ease-out forwards}
+.okmark path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.shoot{display:none}}
+.po b{z-index:1}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home" aria-label="إيلين، الرئيسية"><svg viewBox="0 0 32 32"><path d="M4 30V15a12 12 0 0 1 24 0v15z" fill="#ff5b3a"/><path class="tri" d="M13 11l8 5-8 5z" fill="#170a0e"/><circle class="bulb" cx="1.50" cy="15.00" r="1.3" fill="#ffd27f" style="animation-delay:0.00s"/><circle class="bulb" cx="2.60" cy="9.45" r="1.3" fill="#ffd27f" style="animation-delay:0.18s"/><circle class="bulb" cx="5.75" cy="4.75" r="1.3" fill="#ffd27f" style="animation-delay:0.36s"/><circle class="bulb" cx="10.45" cy="1.60" r="1.3" fill="#ffd27f" style="animation-delay:0.54s"/><circle class="bulb" cx="16.00" cy="0.50" r="1.3" fill="#ffd27f" style="animation-delay:0.72s"/><circle class="bulb" cx="21.55" cy="1.60" r="1.3" fill="#ffd27f" style="animation-delay:0.90s"/><circle class="bulb" cx="26.25" cy="4.75" r="1.3" fill="#ffd27f" style="animation-delay:1.08s"/><circle class="bulb" cx="29.40" cy="9.45" r="1.3" fill="#ffd27f" style="animation-delay:1.26s"/><circle class="bulb" cx="30.50" cy="15.00" r="1.3" fill="#ffd27f" style="animation-delay:1.44s"/></svg>إيلين</a>
+  <div class="links" id="links">
+    <a href="#home">الرئيسية</a><a href="#libyan">دراما ليبية</a><a href="#arabic">دراما عربية</a><a href="#mylist">قائمتي</a><a href="#home" data-to="plans">الاشتراك</a>
+  </div>
+  <div class="navend">
+    <input id="q" type="search" placeholder="ابحث عن مسلسل" aria-label="بحث">
+    <span id="who"></span>
+  </div>
+</nav>
+<main id="view"></main>
+
+<section id="plans" class="band plansband">
+  <div class="ph">
+    <div><h2>اشترك واستمتع بكل الدراما</h2><p>كل المسلسلات الليبية والعربية بلا إعلانات، على الهاتف والتلفاز والحاسوب. اختر الدفع الشهري أو وفّر مع السنوي، وألغِ في أي وقت.</p></div>
+  </div>
+  <div class="plans" id="plancards"></div>
+  <p class="note">الأسعار بالدينار الليبي وتشمل كل الضرائب. الأعمال والأسعار المعروضة في هذه النسخة نماذج توضيحية.</p>
+</section>
+
+<section class="band"><div class="faq">
+  <h2>أسئلة شائعة</h2>
+  <details open><summary>ما هي إيلين؟</summary><p>منصة بث مخصصة للدراما الليبية والعربية: مسلسلات رمضان، الأعمال الاجتماعية، الكوميديا والتاريخية، تشاهدها متى شئت وعلى أي جهاز.</p></details>
+  <details><summary>ما الفرق بين الاشتراك الشهري والسنوي؟</summary><p>المحتوى نفسه في الباقتين. السنوي يُدفع مرة واحدة ويعادل عشرة أشهر فقط، أي شهران مجاناً، ويُتيح أربع شاشات بدل شاشتين.</p></details>
+  <details><summary>كيف أدفع؟</summary><p>بالبطاقة المصرفية المحلية، أو المحافظ الإلكترونية الليبية، أو بطاقات الشحن، أو البطاقات الدولية لمن هم خارج ليبيا.</p></details>
+  <details><summary>هل أستطيع الإلغاء متى شئت؟</summary><p>نعم، من صفحة حسابي بضغطة واحدة. يبقى اشتراكك فعّالاً حتى نهاية المدة المدفوعة ولا يُجدَّد بعدها.</p></details>
+  <details><summary>هل الترجمة متوفرة؟</summary><p>كل الأعمال بترجمة عربية مكتوبة، ومعظمها بالإنجليزية والفرنسية أيضاً، لتصل اللهجة الليبية لكل المشاهدين العرب.</p></details>
+</div></section>
+
+<footer class="band">
+  <div><a class="logo" href="#home">إيلين</a><p>بيت الدراما الليبية والعربية.</p></div>
+  <div><h4>تصفّح</h4><a href="#libyan">دراما ليبية</a><a href="#arabic">دراما عربية</a><a href="#mylist">قائمتي</a></div>
+  <div><h4>الحساب</h4><a href="#account">حسابي</a><a href="#home" data-to="plans">الباقات</a></div>
+  <div><h4>تواصل معنا</h4><p style="margin:0">support@ilyn.ly<br>طرابلس، ليبيا</p></div>
+</footer>
+
+<div class="ov" id="dov" role="dialog" aria-modal="true"><div class="md" id="dmd"></div></div>
+<div class="ov" id="aov" role="dialog" aria-modal="true"><div class="md sm" id="amd"></div></div>
+<div id="player" class="paused" role="dialog" aria-modal="true">
+  <div id="pscene"></div>
+  <div class="ptop"><div><h2 id="pt"></h2><small id="ps"></small></div><button class="rb" id="pclose" aria-label="إغلاق">✕</button></div>
+  <span class="demo">عرض توضيحي: مشهد مرسوم بدل الفيديو</span>
+  <div class="pbot">
+    <div class="sub" id="psub"></div>
+    <input type="range" id="seek" min="0" max="2580" value="0" aria-label="التقدم">
+    <div class="pc2">
+      <button class="rb" id="pplay" aria-label="تشغيل"></button>
+      <button class="rb" id="pback" aria-label="رجوع 10 ثوانٍ">10-</button>
+      <button class="rb" id="pfwd" aria-label="تقديم 10 ثوانٍ">10+</button>
+      <span class="t" id="ptime"></span>
+      <button class="btn sec" id="pnext" style="margin-inline-start:auto">الحلقة التالية</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ICO={play:'<svg class="ic play-ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',plus:'<svg class="ic" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg>',check:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 16l-4-4-1.5 1.5L9 19 21 7l-1.5-1.5z"/></svg>',info:'<svg class="ic info-ic" viewBox="0 0 24 24"><path d="M11 10h2v8h-2zm0-4h2v2h-2zM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>'};
+const PRICE={m:{n:'الاشتراك الشهري',p:25,per:'/ شهرياً',days:30},y:{n:'الاشتراك السنوي',p:250,per:'/ سنوياً',days:365}};
+// sample catalogue: original titles invented for this demo
+const S=[
+{id:'qibli',t:'ريح القبلي',k:'ly',c:'ليبيا',g:'اجتماعي',y:2026,s:1,e:30,sc:'desert',p:['#ff9a4a','#7a1e2c','#2a0b12'],d:'عائلة من الجنوب الليبي تعود إلى بيتها القديم في واحة بعد عشرين عاماً، لتكتشف أن الرياح لم تدفن كل الأسرار.',top:1,n:1},
+{id:'marsa',t:'مرسى طرابلس',k:'ly',c:'ليبيا',g:'دراما',y:2025,s:2,e:30,sc:'sea',p:['#ffc27a','#d2565a','#1b3550'],d:'صيّاد شاب في ميناء طرابلس يجد نفسه وسط صراع على مراكب العائلة وحب قديم يعود من مالطا.',top:2},
+{id:'hosh',t:'الحوش الكبير',k:'ly',c:'ليبيا',g:'كوميديا',y:2025,s:3,e:30,sc:'city',p:['#ffd27f','#e0703f','#4a1a24'],d:'ثلاثة أجيال تحت سقف حوش واحد في المدينة القديمة، ويوميات لا تهدأ بين الجدّة وأحفادها.',top:3},
+{id:'benghazi',t:'ليالي بنغازي',k:'ly',c:'ليبيا',g:'رومانسي',y:2024,s:1,e:15,sc:'night',p:['#6b4aa0','#2a1640','#0d0815'],d:'صحفية وطبيب يلتقيان في أصعب ليالي المدينة، ويبنيان معاً شيئاً يشبه الأمل.',top:5},
+{id:'ghadames',t:'حكايات غدامس',k:'ly',c:'ليبيا',g:'تاريخي',y:2023,s:1,e:20,sc:'city',p:['#f6d9a6','#c9783c','#5b2a1c'],d:'قوافل وتجار وأبواب بيضاء: ملحمة عن جوهرة الصحراء في زمن طرق التجارة الكبرى.',top:7},
+{id:'jabal',t:'على سفح الجبل',k:'ly',c:'ليبيا',g:'دراما',y:2026,s:1,e:30,sc:'mountain',p:['#9fd3a8','#3d7a5a','#13261d'],d:'معلّمة جديدة في قرية من الجبل الأخضر تغيّر حياة تلاميذها، وتتغيّر حياتها معهم.',n:1},
+{id:'souq',t:'سوق الجمعة',k:'ly',c:'ليبيا',g:'كوميديا',y:2024,s:2,e:30,sc:'city',p:['#ffb36b','#b8452f','#3a1414'],d:'دكان صغير في السوق، وصاحبه الذي يحلّ مشاكل الحيّ كلها إلا مشكلته.'},
+{id:'derna',t:'عرس في درنة',k:'ly',c:'ليبيا',g:'اجتماعي',y:2026,s:1,e:15,sc:'sea',p:['#ffe0a3','#3ba5a0','#123a3c'],d:'أسبوع التحضير لعرس واحد يجمع عائلتين لا تتفقان على شيء، إلا حب العروسين.',n:1},
+{id:'nakhla',t:'ظل النخلة',k:'ly',c:'ليبيا',g:'تشويق',y:2025,s:1,e:20,sc:'desert',p:['#e8a35a','#5a2c1a','#1a0b08'],d:'محقق من سبها يتتبّع اختفاءً غامضاً بين مزارع النخيل والطرق الصحراوية.',top:9},
+{id:'yasmin',t:'بيت الياسمين',k:'ar',c:'سوريا',g:'دراما',y:2025,s:2,e:30,sc:'city',p:['#f3c6d3','#a4436a','#2b0f1e'],d:'بيت دمشقي بفسحة وياسمينة، وأخوات أربع تفرّقهن الحياة ويجمعهن البيت.',top:4},
+{id:'nil',t:'على ضفة النيل',k:'ar',c:'مصر',g:'اجتماعي',y:2026,s:1,e:30,sc:'sea',p:['#ffd08a','#e07a3c','#1d3a4a'],d:'صاحب مركب نيلي يصارع لإنقاذ رزقه ورزق جيرانه في حيّ شعبي يتغيّر بسرعة.',top:6,n:1},
+{id:'qahwa',t:'قهوة مُرّة',k:'ar',c:'الأردن',g:'تشويق',y:2024,s:1,e:15,sc:'night',p:['#c79a6a','#4a2a1a','#120a06'],d:'مقهى في عمّان يصبح نقطة التقاء لقضية فساد كبرى، وصاحبه آخر من يعلم.',top:8},
+{id:'medina',t:'أبواب المدينة',k:'ar',c:'تونس',g:'تاريخي',y:2023,s:1,e:30,sc:'city',p:['#9cc8e8','#2f6aa0','#132a44'],d:'حرفيّو المدينة العتيقة يواجهون زمناً جديداً لا يعرف قيمة الصنعة.'},
+{id:'atlas',t:'ثلج الأطلس',k:'ar',c:'المغرب',g:'دراما',y:2025,s:1,e:20,sc:'mountain',p:['#e6eef5','#7d8fb0','#22283d'],d:'شقيقان يعودان إلى قريتهما في الأطلس لدفن والدهما، فيعلقان مع الثلج ومع الماضي.',top:10},
+{id:'khaleej',t:'موج الخليج',k:'ar',c:'الكويت',g:'اجتماعي',y:2026,s:1,e:30,sc:'sea',p:['#9fe0e0','#2a8a9a','#0e2c36'],d:'عائلة بحّارة قديمة بين ذاكرة الغوص على اللؤلؤ وحياة الأبراج الزجاجية.',n:1},
+{id:'beirut',t:'شرفة في بيروت',k:'ar',c:'لبنان',g:'رومانسي',y:2024,s:1,e:15,sc:'night',p:['#ff8fa3','#8a2a4a','#1e0a18'],d:'جاران يتبادلان الحديث كل مساء عبر شرفتين، ولا يعرف أحدهما وجه الآخر.'},
+];
+const byId=id=>S.find(x=>x.id===id);
+const SUBS=['— وين كنت كل هالسنين؟','— البيت ما زال على حاله، بس إحنا اللي تغيّرنا.','— اسمعني مرة وحدة بس.','— باهي، نتلاقوا بكري عند البحر.','— الحق ما يضيع ووراه مطالب.','— خلّيها على ربي.','— ما نبيش نخسرك زي ما خسرت غيرك.'];
+
+let st={user:null,sub:null,list:[],prog:{}};
+try{const v=JSON.parse(localStorage.getItem('ilyn')||'null');if(v)st=Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('ilyn',JSON.stringify(st))}catch(e){}};
+const active=()=>st.sub&&st.sub.end>Date.now();
+const fmtD=t=>new Date(t).toLocaleDateString('ar-LY',{year:'numeric',month:'long',day:'numeric'});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+// ---- drawn scenes
+function rnd(seed) {
+  let s = 0;
+  for (const ch of seed) s = (s * 31 + ch.charCodeAt(0)) % 2147483647;
+  s = s || 7;
+  return () => (s = s * 16807 % 2147483647) / 2147483647;
+}
+function sceneSvg(x, W, H, uid) {
+  const pal = x.palette.filter((v) => /^#[0-9a-f]{3,8}$/i.test(v));
+  const [a, b, c] = pal.length === 3 ? pal : ["#ffb36b", "#b8452f", "#3a1414"];
+  const r = rnd(x.slug), m = rnd(x.slug + "~"), g = "g" + uid, hz = H * 0.62;
+  const dl = (max) => `animation-delay:-${(m() * max).toFixed(2)}s`;
+  let o = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${g})"/>`;
+  const sx = W * (0.25 + r() * 0.5), sr = Math.min(W, H) * (0.09 + r() * 0.05);
+  if (x.scene === "night") {
+    for (let i = 0; i < 40; i++) o += `<circle class="tw" style="${dl(4)};animation-duration:${(2 + m() * 3).toFixed(1)}s" cx="${r() * W}" cy="${r() * hz}" r="${r() * 1.6 + 0.4}" fill="#fff" opacity="${0.3 + r() * 0.6}"/>`;
+    o += `<path class="shoot" d="M${W * 0.8} ${H * 0.08}l${-W * 0.12} ${H * 0.06}" stroke="#fff" stroke-width="${Math.max(1, W * 2e-3)}" stroke-linecap="round" style="${dl(9)}"/>`;
+    o += `<circle cx="${sx}" cy="${H * 0.22}" r="${sr * 0.8}" fill="#fbeed0"/><circle cx="${sx + sr * 0.35}" cy="${H * 0.2}" r="${sr * 0.7}" fill="${c}"/>`;
+  } else {
+    const so = `transform-origin:${sx}px ${hz - sr * 0.3}px`;
+    o += `<circle class="halo" style="${so}" cx="${sx}" cy="${hz - sr * 0.3}" r="${sr * 1.6}" fill="${a}" opacity=".35"/><circle class="sun" style="${so}" cx="${sx}" cy="${hz - sr * 0.3}" r="${sr}" fill="#fff3d6" opacity=".9"/>`;
+    for (let i = 0; i < 3; i++) {
+      const cy = H * (0.08 + m() * 0.3), cw = W * (0.12 + m() * 0.1);
+      o += `<g class="cloud" style="--d:${W * 1.5}px;${dl(80)};animation-duration:${(70 + m() * 40).toFixed(0)}s" opacity=".12" fill="#fff3d6"><ellipse cx="${-cw}" cy="${cy}" rx="${cw * 0.5}" ry="${cw * 0.12}"/><ellipse cx="${-cw * 0.8}" cy="${cy - cw * 0.07}" rx="${cw * 0.25}" ry="${cw * 0.12}"/></g>`;
+    }
+  }
+  const dk = `color-mix(in srgb,${c} 80%,#000)`;
+  if (x.scene === "desert") {
+    for (let l = 0; l < 3; l++) {
+      const y = hz + l * H * 0.1, col = l ? `color-mix(in srgb,${a} ${70 - l * 25}%,${c})` : `color-mix(in srgb,${a} 60%,${b})`;
+      let d = `M0 ${H}L0 ${y}`;
+      for (let i = 0; i <= 6; i++) d += ` Q${(i + 0.5) * W / 6} ${y - H * (0.04 + r() * 0.08)} ${(i + 1) * W / 6} ${y + r() * H * 0.02}`;
+      o += `<path d="${d}L${W} ${H}z" fill="${col}"/>`;
+    }
+    for (let i = 0; i < 3; i++) {
+      const px = W * (0.1 + r() * 0.8), py = hz + H * 0.12, h = H * (0.18 + r() * 0.1);
+      o += `<g class="sway" style="transform-origin:${px}px ${py}px;${dl(6)}"><path d="M${px} ${py}q${-W * 0.01} ${-h * 0.5} ${W * 4e-3} ${-h}" stroke="${dk}" stroke-width="${W * 8e-3}" fill="none"/>`;
+      for (let f = 0; f < 6; f++) {
+        const an = f / 6 * Math.PI * 2;
+        o += `<path d="M${px} ${py - h}q${Math.cos(an) * W * 0.04} ${-H * 0.03} ${Math.cos(an) * W * 0.07} ${Math.abs(Math.sin(an)) * H * 0.04}" stroke="${dk}" stroke-width="${W * 6e-3}" fill="none" stroke-linecap="round"/>`;
+      }
+      o += `</g>`;
+    }
+    for (let i = 0; i < 14; i++)
+      o += `<circle class="dust" style="--d:${W * 0.6}px;${dl(12)};animation-duration:${(8 + m() * 8).toFixed(1)}s" cx="${m() * W}" cy="${hz + m() * H * 0.3}" r="${Math.max(0.8, W * 18e-4)}" fill="#ffe7c2"/>`;
+  } else if (x.scene === "sea") {
+    o += `<rect y="${hz}" width="${W}" height="${H - hz}" fill="color-mix(in srgb,${c} 70%,${a})"/>`;
+    for (let i = 0; i < 14; i++) {
+      const y = hz + (i + 1) * (H - hz) / 15, w = W * (0.05 + r() * 0.15);
+      o += `<rect class="wv" style="--d:${W * 0.03}px;${dl(5)}" x="${r() * W}" y="${y}" width="${w}" height="${H * 4e-3 + 1}" rx="1" fill="#fff3d6" opacity="${0.15 + r() * 0.3}"/>`;
+    }
+    const bx = W * (0.15 + r() * 0.5), by = hz + H * 0.1, bw = W * 0.2;
+    o += `<g class="bob" style="transform-origin:${bx + bw / 2}px ${by}px"><path d="M${bx} ${by}h${bw}l${-bw * 0.12} ${H * 0.05}h${-bw * 0.76}z" fill="${dk}"/><path d="M${bx + bw * 0.45} ${by}v${-H * 0.22}l${bw * 0.4} ${H * 0.2}z" fill="#fff3d6" opacity=".85"/></g>`;
+    o += `<path d="M${W * 0.7} ${hz}h${W * 0.3}v${-H * 0.08}h${-W * 0.05}v${-H * 0.06}h${-W * 0.08}v${H * 0.04}h${-W * 0.1}v${-H * 0.02}h${-W * 0.07}z" fill="${dk}" opacity=".8"/>`;
+  } else if (x.scene === "mountain") {
+    for (let l = 0; l < 3; l++) {
+      const y = hz - H * 0.15 + l * H * 0.12, col = `color-mix(in srgb,${b} ${80 - l * 20}%,${l ? c : a})`;
+      let d = `M0 ${H}L0 ${y}`;
+      for (let i = 0; i < 5; i++) d += `L${(i + 0.5) * W / 5} ${y - H * (0.08 + r() * 0.14)}L${(i + 1) * W / 5} ${y + r() * H * 0.03}`;
+      o += `<path d="${d}L${W} ${H}z" fill="${col}"/>`;
+    }
+    for (let i = 0; i < 9; i++) {
+      const tx = r() * W, ty = hz + H * (0.1 + r() * 0.2), th = H * (0.06 + r() * 0.05);
+      o += `<path d="M${tx} ${ty - th}l${th * 0.35} ${th}h${-th * 0.7}z" fill="${dk}"/>`;
+    }
+    for (let i = 0; i < 4; i++) {
+      const by = H * (0.15 + m() * 0.2), bs = W * (0.012 + m() * 8e-3);
+      o += `<path class="bird" style="--d:${W * 1.3}px;${dl(40)};animation-duration:${(30 + m() * 20).toFixed(0)}s" d="M${-bs * 3} ${by}q${bs / 2} ${-bs / 2} ${bs} 0q${bs / 2} ${-bs / 2} ${bs} 0" stroke="${dk}" stroke-width="${Math.max(1, W * 2e-3)}" fill="none"/>`;
+    }
+  } else {
+    const col = x.scene === "night" ? `color-mix(in srgb,${b} 40%,#000)` : `color-mix(in srgb,${a} 45%,#f6ead6)`;
+    const sh = `color-mix(in srgb,${col} 75%,${c})`;
+    let cx = -W * 0.02;
+    while (cx < W) {
+      const w = W * (0.08 + r() * 0.12), h = H * (0.12 + r() * 0.2), y = hz + H * 0.1 - h;
+      o += `<rect x="${cx}" y="${y}" width="${w}" height="${H - y}" fill="${col}"/><rect x="${cx + w * 0.7}" y="${y}" width="${w * 0.3}" height="${H - y}" fill="${sh}"/>`;
+      if (r() < 0.45) o += `<path d="M${cx + w * 0.15} ${y}a${w * 0.35} ${w * 0.35} 0 0 1 ${w * 0.7} 0z" fill="${col}"/>`;
+      if (r() < 0.12) o += `<rect x="${cx + w * 0.4}" y="${y - H * 0.18}" width="${w * 0.2}" height="${H * 0.18}" fill="${col}"/><path d="M${cx + w * 0.36} ${y - H * 0.18}l${w * 0.14} ${-H * 0.05}l${w * 0.14} ${H * 0.05}z" fill="${col}"/>`;
+      for (let k = 0; k < 2; k++) {
+        const wx = cx + w * (0.2 + k * 0.35), wy = y + h * 0.3;
+        const lit = x.scene === "night" || r() < 0.5;
+        o += `<path${lit && m() < 0.35 ? ` class="fl" style="${dl(7)}"` : ""} d="M${wx} ${wy + h * 0.25}v${-h * 0.15}a${w * 0.1} ${w * 0.1} 0 0 1 ${w * 0.2} 0v${h * 0.15}z" fill="${lit ? "#ffcf7a" : dk}" opacity=".9"/>`;
+      }
+      cx += w;
+    }
+    o += `<rect y="${hz + H * 0.1}" width="${W}" height="${H}" fill="${sh}"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
+}
+
+function scene(x,W,H,uid){return sceneSvg({slug:x.id,scene:x.sc,palette:x.p},W,H,String(uid))}
+let uid=0;
+const MOTES='<div class="motes" aria-hidden="true">'+Array.from({length:22},(_,i)=>{const q=Math.sin(i*12.9898)*43758.5453,f=q-Math.floor(q);const z=2+Math.round(f*3);return `<i style="left:${(i*37+f*20)%100}%;animation-duration:${(9+f*9).toFixed(1)}s;animation-delay:-${(i*1.7)%14}s;width:${z}px;height:${z}px"></i>`}).join('')+'</div>';
+const poster=x=>{const pr=st.prog[x.id];return `<button class="pc" data-open="${x.id}"><div class="po">${scene(x,200,300,++uid)}${x.n?'<i>جديد</i>':''}<b>${x.t}</b><span class="pp">${ICO.play}</span></div>${pr?`<div class="bar"><span style="width:${Math.min(100,pr.t/2580*100)}%"></span></div><small>الحلقة ${pr.ep}</small>`:`<small>${x.c} · ${x.g}</small>`}</button>`};
+const row=(title,items,top)=>items.length?`<section class="row"><div class="rh"><h2>${title}</h2><div class="arrows"><button data-sc="1" aria-label="السابق">›</button><button data-sc="-1" aria-label="التالي">‹</button></div></div><div class="strip">${items.map((x,i)=>top?`<div class="top"><em>${i+1}</em>${poster(x)}</div>`:poster(x)).join('')}</div></section>`:'';
+
+// ---- views
+function home(){
+  const f=S[0],cont=Object.entries(st.prog).sort((a,b)=>b[1].at-a[1].at).map(e=>byId(e[0])).filter(Boolean);
+  return `<section class="hero"><div class="art live">${scene(f,1400,620,'h')}</div>${MOTES}<div class="hcap"><span class="tag">حصرياً على إيلين</span><h1>${f.t}</h1><div class="meta"><span>${f.y}</span><span>${f.g}</span><span>${f.e} حلقة</span><span>إنتاج ليبي</span></div><p>${f.d}</p><div class="acts"><button class="btn pri pulse" data-play="${f.id}">${ICO.play}شاهد الآن</button><button class="btn sec" data-open="${f.id}">${ICO.info}التفاصيل</button></div></div></section>`
+  +row('أكمل المشاهدة<span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>',cont)
+  +row('الأكثر مشاهدة هذا الأسبوع',S.filter(x=>x.top).sort((a,b)=>a.top-b.top),1)
+  +row('دراما ليبية',S.filter(x=>x.k==='ly'))
+  +row('جديد إيلين',S.filter(x=>x.n))
+  +row('دراما عربية',S.filter(x=>x.k==='ar'));
+}
+const gridView=(h,p,items,emptyMsg)=>`<div class="vh"><h1>${h}</h1><p>${p}</p></div>${items.length?`<div class="grid">${items.map(poster).join('')}</div>`:`<p class="empty">${emptyMsg}</p>`}`;
+function account(){
+  if(!st.user)return `<div class="vh"><h1>حسابي</h1><p>سجّل الدخول لإدارة اشتراكك.</p></div><div class="acc"><div><button class="btn pri" data-auth="login">تسجيل الدخول</button></div></div>`;
+  const s=st.sub,on=active();
+  return `<div class="vh"><h1>أهلاً ${esc(st.user.name)}</h1><p>${esc(st.user.email)}</p></div><div class="acc">
+  <div class="box"><h3>الاشتراك <span class="st ${on?'on':'off'}">${on?(s.cancel?'فعّال حتى نهاية المدة':'فعّال'):'غير مشترك'}</span></h3>
+  ${s?`<dl class="kv"><dt>الباقة</dt><dd>${PRICE[s.plan].n} · ${PRICE[s.plan].p} د.ل</dd><dt>تاريخ البدء</dt><dd>${fmtD(s.start)}</dd><dt>${s.cancel?'ينتهي في':'التجديد القادم'}</dt><dd>${fmtD(s.end)}</dd><dt>طريقة الدفع</dt><dd>${s.method}</dd></dl>`:'<p>لم تشترك بعد. اختر باقة لتبدأ المشاهدة.</p>'}
+  <div class="acts">${!on?'<button class="btn pri" data-to="plans">اختر باقة</button>':''}${on&&s.plan==='m'?'<button class="btn pri" data-buy="y">التحويل للسنوي ووفّر 50 د.ل</button>':''}${on&&!s.cancel?'<button class="btn sec" id="cancel">إلغاء التجديد</button>':''}${on&&s.cancel?'<button class="btn sec" id="resume">استئناف التجديد</button>':''}</div></div>
+  <div class="box"><h3>نشاطي</h3><dl class="kv"><dt>في قائمتي</dt><dd>${st.list.length} مسلسل</dd><dt>قيد المشاهدة</dt><dd>${Object.keys(st.prog).length} مسلسل</dd></dl><button class="btn sec" id="logout">تسجيل الخروج</button></div></div>`;
+}
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+function render(){
+  const h=location.hash.slice(1)||'home',q=$('#q').value.trim();let html;
+  if(q){const r=S.filter(x=>(x.t+x.g+x.c+x.d).includes(q));html=gridView(`نتائج «${esc(q)}»`,`${r.length} نتيجة`,r,'لا توجد نتائج. جرّب اسم بلد أو نوعاً مثل «كوميديا».')}
+  else if(h==='libyan')html=gridView('دراما ليبية','من طرابلس وبنغازي إلى غدامس والجبل الأخضر: أعمال بلهجتنا وحكايات من أرضنا.',S.filter(x=>x.k==='ly'),'');
+  else if(h==='arabic')html=gridView('دراما عربية','أفضل المسلسلات من مصر والشام والمغرب العربي والخليج.',S.filter(x=>x.k==='ar'),'');
+  else if(h==='mylist')html=gridView('قائمتي','المسلسلات التي حفظتها لتشاهدها لاحقاً.',st.list.map(byId).filter(Boolean),'قائمتك فارغة. اضغط «أضف لقائمتي» في صفحة أي مسلسل.');
+  else if(h==='account')html=account();
+  else html=home();
+  $('#view').innerHTML=html;
+  document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h&&!a.dataset.to&&!q));
+  $('#who').innerHTML=st.user?`<button class="av" id="me" aria-label="حسابي">${esc(st.user.name.trim()[0]||'؟')}</button>`:`<button class="btn pri" data-auth="signup">اشترك</button>`;
+  plans();
+}
+function plans(){
+  const on=active(),cur=on&&st.sub.plan;
+  $('#plancards').innerHTML=[['m','شاشتان في نفس الوقت','جودة Full HD','تحميل للمشاهدة دون إنترنت على جهاز واحد'],['y','أربع شاشات في نفس الوقت','جودة 4K حيث تتوفر','تحميل على أربعة أجهزة','عرض مبكر للحلقات الجديدة']].map(([k,...f])=>{const P=PRICE[k];return `<div class="plan ${k==='y'?'best':''}">${k==='y'?'<span class="save">شهران مجاناً</span>':''}<h3>${P.n}</h3><div class="price">${P.p} <small>د.ل ${P.per}</small></div><div style="color:var(--mute)">${k==='y'?'يعادل 20.8 د.ل شهرياً':'ادفع شهراً بشهر وألغِ متى شئت'}</div><ul><li>كل المسلسلات الليبية والعربية</li><li>بلا إعلانات</li>${f.map(t=>`<li>${t}</li>`).join('')}</ul>${cur===k?'<button class="btn sec" disabled>باقتك الحالية</button>':`<button class="btn ${k==='y'?'pri':'sec'}" data-buy="${k}">اشترك ${k==='y'?'سنوياً':'شهرياً'}</button>`}</div>`}).join('');
+}
+
+// ---- details modal
+function openShow(id,season){
+  const x=byId(id);if(!x)return;const sn=season||1,inL=st.list.includes(id),pr=st.prog[id];
+  $('#dmd').innerHTML=`<button class="x" data-close aria-label="إغلاق">✕</button><div class="dhero"><div class="art live">${scene(x,900,400,'d')}</div><div class="dcap"><h2>${x.t}</h2><div class="acts"><button class="btn pri" data-play="${x.id}">${ICO.play}${pr?`أكمل الحلقة ${pr.ep}`:'شاهد الحلقة 1'}</button><button class="btn sec" data-list="${x.id}">${inL?ICO.check+'في قائمتي':ICO.plus+'أضف لقائمتي'}</button></div></div></div>
+  <div class="dbody"><p style="margin:0;font-size:17px">${x.d}</p><aside><div><b>البلد:</b> ${x.c}</div><div><b>النوع:</b> ${x.g}</div><div><b>السنة:</b> ${x.y}</div><div><b>المواسم:</b> ${x.s}</div><div><b>الترجمة:</b> عربي، English</div></aside>
+  <div class="eps"><h3>الحلقات ${x.s>1?`<select id="season" aria-label="الموسم">${Array.from({length:x.s},(_,i)=>`<option value="${i+1}" ${i+1===sn?'selected':''}>الموسم ${i+1}</option>`).join('')}</select>`:''}</h3>
+  ${Array.from({length:Math.min(x.e,12)},(_,i)=>`<button class="ep" data-play="${x.id}" data-ep="${i+1}"><span class="n">${i+1}</span><span><b>الحلقة ${i+1}</b><small>${['البداية','العودة','سرّ الصندوق','ليلة طويلة','الرسالة','على الطريق','المواجهة','الوعد','الغياب','بين نارين','المفاجأة','الحقيقة'][i]}</small></span><span class="d">${active()?'43 د':'<span class="lock">للمشتركين</span>'}</span></button>`).join('')}
+  ${x.e>12?`<p style="color:var(--mute);margin:10px 0 0">و${x.e-12} حلقة أخرى في هذا الموسم.</p>`:''}</div></div>`;
+  $('#dov').classList.add('open');$('#dov').scrollTop=0;
+  const se=$('#season');if(se)se.onchange=()=>openShow(id,+se.value);
+}
+const closeOv=()=>document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'));
+
+// ---- auth + checkout
+let pending=null;
+function auth(mode){
+  $('#amd').innerHTML=`<button class="x" data-close aria-label="إغلاق">✕</button><h2>${mode==='login'?'تسجيل الدخول':'أنشئ حسابك'}</h2><p>${mode==='login'?'أهلاً بعودتك إلى إيلين.':'خطوة واحدة وتبدأ المشاهدة.'}</p>
+  <form id="af" novalidate>${mode==='signup'?'<label for="an">الاسم</label><input type="text" id="an" autocomplete="name">':''}<label for="ae">البريد الإلكتروني</label><input type="email" id="ae" autocomplete="email" dir="ltr"><label for="ap">كلمة المرور</label><input type="password" id="ap" autocomplete="${mode==='login'?'current-password':'new-password'}" dir="ltr"><div class="err" id="aerr"></div><button class="btn pri" style="width:100%">${mode==='login'?'دخول':'متابعة'}</button></form>
+  <button class="linkb" data-auth="${mode==='login'?'signup':'login'}">${mode==='login'?'ليس لديك حساب؟ أنشئ حساباً':'لديك حساب؟ سجّل الدخول'}</button>
+  <p style="font-size:13px">نسخة توضيحية: يُحفظ الحساب في متصفحك فقط.</p>`;
+  $('#aov').classList.add('open');setTimeout(()=>($('#an')||$('#ae')).focus(),50);
+  $('#af').onsubmit=e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value,nm=($('#an')?.value||em.split('@')[0]).trim();
+    if(!/^\S+@\S+\.\S+$/.test(em))return $('#aerr').textContent='اكتب بريداً إلكترونياً صحيحاً.';
+    if(pw.length<6)return $('#aerr').textContent='كلمة المرور 6 أحرف على الأقل.';
+    if(!nm)return $('#aerr').textContent='اكتب اسمك.';
+    st.user={name:nm,email:em};save();closeOv();render();toast('أهلاً '+nm);
+    if(pending){const p=pending;pending=null;p()}else if(!active())document.getElementById('plans').scrollIntoView();};
+}
+function checkout(k){
+  if(!st.user){pending=()=>checkout(k);return auth('signup')}
+  const P=PRICE[k],end=Date.now()+P.days*864e5;
+  $('#amd').innerHTML=`<button class="x" data-close aria-label="إغلاق">✕</button><h2>${P.n}</h2><p>اختر طريقة الدفع.</p>
+  <form id="cf"><div class="pay">${['بطاقة مصرفية محلية','محفظة إلكترونية','بطاقة شحن','بطاقة دولية'].map((m,i)=>`<label><input type="radio" name="pm" value="${m}" ${i?'':'checked'}>${m}</label>`).join('')}</div>
+  <div class="sum"><div><span>${P.n}</span><b>${P.p} د.ل</b></div>${k==='y'?'<div style="color:var(--sea)"><span>توفير مقارنة بالشهري</span><b>50 د.ل</b></div>':''}<div><span>يتجدد في</span><b>${fmtD(end)}</b></div></div>
+  <button class="btn pri" style="width:100%">تأكيد الاشتراك · ${P.p} د.ل</button></form>
+  <p style="font-size:13px;margin-top:10px">نسخة توضيحية: لا يتم أي دفع حقيقي ولا تُطلب بيانات بطاقة. ربط بوابة الدفع يتم عند الإطلاق.</p>`;
+  $('#aov').classList.add('open');
+  $('#cf').onsubmit=e=>{e.preventDefault();st.sub={plan:k,start:Date.now(),end,method:new FormData(e.target).get('pm')};save();closeOv();render();toast('تم تفعيل '+P.n+'. مشاهدة ممتعة!');if(pending){const p=pending;pending=null;p()}};
+}
+
+// ---- player
+let cur=null,tick=null;
+const LEN=2580,mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function play(id,ep){
+  if(!active()){pending=()=>play(id,ep);closeOv();if(!st.user)return auth('signup');toast('اختر باقة لتبدأ المشاهدة');return document.getElementById('plans').scrollIntoView()}
+  const x=byId(id),pr=st.prog[id];ep=ep||(pr?pr.ep:1);
+  cur={x,ep,t:pr&&pr.ep===ep?pr.t:0};closeOv();
+  $('#pscene').innerHTML=scene(x,1600,900,'p');$('#pt').textContent=x.t;$('#ps').textContent=`الموسم 1 · الحلقة ${ep}`;
+  $('#player').classList.add('open');setPlay(true);upd();$('#pplay').focus();
+}
+function setPlay(on){clearInterval(tick);$('#player').classList.toggle('paused',!on);$('#pplay').innerHTML=on?ICO.pause:ICO.play;$('#pplay').setAttribute('aria-label',on?'إيقاف مؤقت':'تشغيل');
+  if(on)tick=setInterval(()=>{cur.t=Math.min(LEN,cur.t+1);upd();if(cur.t>=LEN)next()},1000)}
+function upd(){$('#seek').value=cur.t;$('#ptime').textContent=`${mmss(cur.t)} / ${mmss(LEN)}`;$('#psub').textContent=SUBS[Math.floor(cur.t/12)%SUBS.length];
+  st.prog[cur.x.id]={ep:cur.ep,t:cur.t,at:Date.now()};if(cur.t%5===0)save()}
+function next(){if(cur.ep>=cur.x.e){toast('انتهى الموسم');return closeP()}play(cur.x.id,cur.ep+1)}
+function closeP(){clearInterval(tick);save();$('#player').classList.remove('open');render()}
+$('#pplay').onclick=()=>setPlay($('#player').classList.contains('paused'));
+$('#pback').onclick=()=>{cur.t=Math.max(0,cur.t-10);upd()};
+$('#pfwd').onclick=()=>{cur.t=Math.min(LEN,cur.t+10);upd()};
+$('#seek').oninput=e=>{cur.t=+e.target.value;upd()};
+$('#pnext').onclick=next;$('#pclose').onclick=closeP;
+
+// ---- events
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-play],[data-list],[data-auth],[data-buy],[data-to],[data-close],[data-sc],#me,#cancel,#resume,#logout');
+  if(!t){if(e.target.classList.contains('ov'))closeOv();return}
+  const d=t.dataset;
+  if(d.close!==undefined)return closeOv();
+  if(d.play){e.preventDefault();return play(d.play,d.ep?+d.ep:0)}
+  if(d.open)return openShow(d.open);
+  if(d.list){const i=st.list.indexOf(d.list);i<0?st.list.push(d.list):st.list.splice(i,1);save();toast(i<0?'أُضيف إلى قائمتي':'حُذف من قائمتي');openShow(d.list);if(location.hash==='#mylist')render();return}
+  if(d.auth)return auth(d.auth);
+  if(d.buy)return checkout(d.buy);
+  if(d.to){e.preventDefault();closeOv();return document.getElementById(d.to).scrollIntoView()}
+  if(d.sc){const s=t.closest('.row').querySelector('.strip');return s.scrollBy({left:(+d.sc)*s.clientWidth*.85,behavior:'smooth'})}
+  if(t.id==='me')return location.hash='account';
+  if(t.id==='cancel'){st.sub.cancel=1;save();render();return toast('أُلغي التجديد. تبقى المشاهدة متاحة حتى '+fmtD(st.sub.end))}
+  if(t.id==='resume'){delete st.sub.cancel;save();render();return toast('سيتجدد اشتراكك تلقائياً')}
+  if(t.id==='logout'){st.user=null;st.sub=null;save();location.hash='home';render();return toast('تم تسجيل الخروج')}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('#player').classList.contains('open'))closeP();else closeOv()}
+  if($('#player').classList.contains('open')){if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();$('#pplay').click()}return}
+  const s=e.target.closest&&e.target.closest('.strip');if(s&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();s.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*s.clientWidth*.85,behavior:'smooth'})}
+});
+$('#q').addEventListener('input',()=>{render();window.scrollTo(0,0)});
+addEventListener('hashchange',()=>{$('#q').value='';closeOv();render();window.scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
